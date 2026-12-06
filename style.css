@@ -1,0 +1,656 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --purple: #493477;
+  --dark: #241B3D;
+  --teal: #20B6A5;
+  --light: #F6F5FA;
+  --text: #29243B;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: linear-gradient(
+    135deg,
+    #d9c8ff,
+    #b8e4f5,
+    #f6d5e8,
+    #c8f0e8,
+    #d9c8ff
+  );
+  background-size: 300% 300%;
+  color: var(--text);
+  animation: pharmaBackground 4s ease-out forwards;
+  isolation: isolate;
+}
+
+html[lang="ar"] body,
+html[dir="rtl"] body {
+  font-family: 'Cairo', 'Inter', sans-serif;
+  direction: rtl;
+  text-align: right;
+}
+
+html[dir="rtl"] .feature-card {
+  text-align: right;
+}
+
+html[dir="rtl"] input,
+html[dir="rtl"] textarea,
+html[dir="rtl"] select {
+  text-align: right;
+  direction: rtl;
+}
+
+@keyframes pharmaBackground {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 50% 50%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body {
+    animation: none;
+    background-position: 50% 50%;
+  }
+}
+
+.app-container {
+  max-width: 1100px;
+  margin: auto;
+  padding: 24px;
+  position: relative;
+  z-index: 1;
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: white;
+  padding: 18px 24px;
+  border-radius: 18px;
+  box-shadow: 0 4px 20px #241B3D10;
+}
+
+.header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.header button {
+  max-width: 100%;
+  box-sizing: border-box;
+  font-family: inherit;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--dark);
+}
+
+.logo-icon {
+  background: var(--purple);
+  color: white;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+}
+
+.welcome {
+  margin-top: 28px;
+  padding: 42px 30px;
+  border-radius: 24px;
+  color: white;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    -45deg,
+    #7654B8,
+    #A98BDE,
+    #72C9D5,
+    #A4DFC9,
+    #D5A8E8,
+    #8B9FE8,
+    #7654B8
+  ) !important;
+  background-size: 400% 400% !important;
+  animation: pharmaColors 7s ease-in-out infinite !important;
+}
+
+@keyframes pharmaColors {
+  0% { background-position: 0% 50%; }
+  25% { background-position: 50% 100%; }
+  50% { background-position: 100% 50%; }
+  75% { background-position: 50% 0%; }
+  100% { background-position: 0% 50%; }
+}
+
+.welcome-small {
+  color: #66DCCB;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  margin-bottom: 18px;
+  animation: pharmaFade 1s ease-out both;
+  animation-delay: 0.2s;
+}
+
+.welcome h1 {
+  font-size: clamp(26px, 5vw, 40px);
+  line-height: 1.3;
+  max-width: 650px;
+  animation: pharmaTitle 1.2s ease-out both;
+  animation-delay: 0.5s;
+}
+
+.welcome > p:last-child {
+  color: #DDD6EC;
+  margin-top: 14px;
+  line-height: 1.7;
+  animation: pharmaFade 1.2s ease-out both;
+  animation-delay: 0.9s;
+}
+
+@keyframes pharmaFade {
+  from { opacity: 0; transform: translateY(25px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pharmaTitle {
+  from { opacity: 0; transform: scale(0.75); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .welcome,
+  .welcome .welcome-small,
+  .welcome h1,
+  .welcome > p:last-child {
+    animation: none !important;
+  }
+}
+
+.search-section,
+.features,
+.about {
+  margin-top: 32px;
+}
+
+h2 {
+  font-size: 21px;
+  margin-bottom: 17px;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: white;
+  padding: 16px;
+  border: 1px solid #E8E3F0;
+  border-radius: 15px;
+}
+
+.search-box span {
+  color: var(--purple);
+  font-size: 25px;
+}
+
+.search-box input {
+  border: none;
+  outline: none;
+  width: 100%;
+  font-size: 15px;
+  font-family: inherit;
+  background: transparent;
+}
+
+#searchResults {
+  margin-top: 14px;
+  display: grid;
+  gap: 12px;
+}
+
+.medicine-result,
+.result-message {
+  background: white;
+  padding: 16px;
+  border-radius: 14px;
+  border: 1px solid #ECE8F2;
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.feature-card {
+  text-align: left;
+  background: white;
+  border: 1px solid #ECE8F2;
+  padding: 22px 16px;
+  border-radius: 18px;
+  cursor: pointer;
+  transition: 0.2s;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  color: var(--text);
+  font-family: inherit;
+}
+
+.feature-card:active {
+  transform: scale(0.97);
+}
+
+.feature-card > span {
+  font-size: 30px;
+  background: #F1EDFA;
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border-radius: 15px;
+}
+
+.feature-card strong {
+  font-size: 15px;
+}
+
+.feature-card small {
+  color: #827C90;
+  line-height: 1.5;
+}
+
+.about {
+  padding: 24px;
+  background: #E7F7F4;
+  border-radius: 18px;
+}
+
+.about p {
+  color: #586A68;
+  line-height: 1.8;
+}
+
+footer {
+  text-align: center;
+  padding: 35px 10px;
+  color: #777185;
+  line-height: 1.8;
+}
+
+footer small {
+  font-size: 11px;
+}
+
+@media (min-width: 700px) {
+  .feature-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .header {
+    gap: 8px;
+    padding: 12px;
+  }
+
+  .header button {
+    font-size: 13px;
+    padding: 10px 12px;
+  }
+}
+
+@media (max-width: 380px) {
+  .app-container {
+    padding: 14px;
+  }
+
+  .welcome {
+    padding: 30px 20px;
+  }
+
+  .feature-grid {
+    gap: 10px;
+  }
+
+  .feature-card {
+    padding: 16px 11px;
+  }
+}
+
+/* Capsule Formation Animation */
+.capsule-animation {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 150px !important;
+  min-height: 150px !important;
+  margin-bottom: 20px;
+}
+
+.capsule-animation .capsule {
+  width: 125px !important;
+  height: 55px !important;
+  margin: 20px auto 35px !important;
+  border-radius: 50px !important;
+  display: flex;
+  overflow: hidden;
+  transform: rotate(-35deg);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+  animation: capsuleBuild 1.2s ease-out forwards,
+             capsuleFloat 2.5s ease-in-out 1.2s infinite;
+}
+
+.capsule-yellow {
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(135deg, #fff36b, #ffcc32);
+}
+
+.capsule-red {
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(135deg, #ff716d, #ef3e65);
+}
+
+@keyframes capsuleBuild {
+  0% { opacity: 0; transform: rotate(-35deg) scale(0); }
+  60% { opacity: 1; transform: rotate(-35deg) scale(1.2); }
+  100% { opacity: 1; transform: rotate(-35deg) scale(1); }
+}
+
+@keyframes capsuleFloat {
+  0%, 100% { transform: rotate(-35deg) translateY(0); }
+  50% { transform: rotate(-25deg) translateY(-12px); }
+}
+
+/* Floating Capsules */
+.floating-capsules {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0 !important;
+  opacity: 0.75 !important;
+}
+
+.floating-capsules span {
+  position: absolute;
+  top: 110%;
+  width: 38px !important;
+  height: 16px !important;
+  border-radius: 30px;
+  background: linear-gradient(
+    90deg,
+    #ffd166 0 48%,
+    white 48% 52%,
+    #ff647c 52% 100%
+  );
+  box-shadow: 0 0 18px rgba(255,255,255,0.45);
+  opacity: 0;
+  animation: softCapsuleFloat var(--speed) linear var(--delay) infinite;
+  will-change: transform, opacity;
+}
+
+.floating-capsules span:nth-child(1)  {left:3%;  --speed:24s; --delay:-3s;  --drift:45px;}
+.floating-capsules span:nth-child(2)  {left:12%; --speed:29s; --delay:-12s; --drift:-35px;}
+.floating-capsules span:nth-child(3)  {left:20%; --speed:22s; --delay:-7s;  --drift:55px;}
+.floating-capsules span:nth-child(4)  {left:28%; --speed:31s; --delay:-19s; --drift:-45px;}
+.floating-capsules span:nth-child(5)  {left:36%; --speed:26s; --delay:-5s;  --drift:30px;}
+.floating-capsules span:nth-child(6)  {left:44%; --speed:23s; --delay:-15s; --drift:-55px;}
+.floating-capsules span:nth-child(7)  {left:52%; --speed:30s; --delay:-9s;  --drift:40px;}
+.floating-capsules span:nth-child(8)  {left:60%; --speed:25s; --delay:-21s; --drift:-30px;}
+.floating-capsules span:nth-child(9)  {left:68%; --speed:28s; --delay:-4s;  --drift:50px;}
+.floating-capsules span:nth-child(10) {left:76%; --speed:22s; --delay:-14s; --drift:-40px;}
+.floating-capsules span:nth-child(11) {left:84%; --speed:32s; --delay:-8s;  --drift:35px;}
+.floating-capsules span:nth-child(12) {left:94%; --speed:27s; --delay:-17s; --drift:-50px;}
+.floating-capsules span:nth-child(13) {left:7%;  --speed:30s; --delay:-23s; --drift:60px;}
+.floating-capsules span:nth-child(14) {left:17%; --speed:25s; --delay:-11s; --drift:-30px;}
+.floating-capsules span:nth-child(15) {left:25%; --speed:33s; --delay:-26s; --drift:40px;}
+.floating-capsules span:nth-child(16) {left:34%; --speed:24s; --delay:-18s; --drift:-50px;}
+.floating-capsules span:nth-child(17) {left:42%; --speed:29s; --delay:-6s;  --drift:35px;}
+.floating-capsules span:nth-child(18) {left:50%; --speed:26s; --delay:-24s; --drift:-45px;}
+.floating-capsules span:nth-child(19) {left:58%; --speed:31s; --delay:-13s; --drift:55px;}
+.floating-capsules span:nth-child(20) {left:66%; --speed:23s; --delay:-20s; --drift:-35px;}
+.floating-capsules span:nth-child(21) {left:74%; --speed:28s; --delay:-10s; --drift:45px;}
+.floating-capsules span:nth-child(22) {left:82%; --speed:32s; --delay:-25s; --drift:-55px;}
+.floating-capsules span:nth-child(23) {left:90%; --speed:25s; --delay:-16s; --drift:30px;}
+.floating-capsules span:nth-child(24) {left:97%; --speed:30s; --delay:-2s;  --drift:-40px;}
+.floating-capsules span:nth-child(25) {left:14%; --speed:27s; --delay:-28s; --drift:50px;}
+.floating-capsules span:nth-child(26) {left:31%; --speed:34s; --delay:-22s; --drift:-45px;}
+.floating-capsules span:nth-child(27) {left:48%; --speed:29s; --delay:-30s; --drift:35px;}
+.floating-capsules span:nth-child(28) {left:63%; --speed:24s; --delay:-27s; --drift:-55px;}
+.floating-capsules span:nth-child(29) {left:79%; --speed:33s; --delay:-18s; --drift:45px;}
+.floating-capsules span:nth-child(30) {left:88%; --speed:26s; --delay:-29s; --drift:-35px;}
+
+@keyframes softCapsuleFloat {
+  0% { transform: translate3d(0, 0, 0) rotate(-25deg); opacity: 0; }
+  12% { opacity: 0.8; }
+  85% { opacity: 0.65; }
+  100% { transform: translate3d(var(--drift), -125vh, 0) rotate(300deg); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floating-capsules span {
+    animation: none !important;
+  }
+}
+
+/* Dark Mode */
+body.dark-mode {
+  background: #15121f !important;
+  color: #f1edff !important;
+}
+
+body.dark-mode .header,
+body.dark-mode .feature-card,
+body.dark-mode .search-box,
+body.dark-mode .medicine-result,
+body.dark-mode .result-message,
+body.dark-mode .pharma-modal-panel {
+  background: #241d35 !important;
+  color: #f1edff !important;
+  border-color: #3d315a !important;
+}
+
+body.dark-mode .about {
+  background: #1f2d2c !important;
+}
+
+body.dark-mode input,
+body.dark-mode select,
+body.dark-mode textarea {
+  background: #302744 !important;
+  color: white !important;
+  border-color: #514367 !important;
+}
+
+body.dark-mode p,
+body.dark-mode h1,
+body.dark-mode h2,
+body.dark-mode h3,
+body.dark-mode strong,
+body.dark-mode small {
+  color: #f1edff !important;
+}
+#pharmaIntroSplash {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  text-align: center;
+  background: rgba(32, 18, 58, 0.48);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  color: #ffffff;
+}
+
+/* تكوين الكبسولة ثم حركتها المستمرة */
+.pharma-splash-capsule {
+  position: relative;
+  width: 62px;
+  height: 30px;
+  border-radius: 999px;
+  overflow: hidden;
+  display: flex;
+  opacity: 0;
+  margin-bottom: 14px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.32);
+  animation:
+    pharmaCapsuleAssemble 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.05s forwards,
+    pharmaCapsuleIdle 2.6s ease-in-out 0.75s infinite;
+}
+
+.pharma-splash-capsule .cap-top {
+  width: 50%;
+  height: 100%;
+  background: #facc15;
+}
+
+.pharma-splash-capsule .cap-bottom {
+  width: 50%;
+  height: 100%;
+  background: #ef4444;
+}
+
+/* تكوين اسم التطبيق وثباته */
+.pharma-splash-title {
+  margin: 0;
+  font-size: clamp(1.85rem, 5vw, 2.6rem);
+  font-weight: 800;
+  line-height: 1.2;
+  color: #ffffff;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1px;
+  text-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+}
+
+.pharma-splash-letter {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(14px) scale(0.88);
+  animation: pharmaLetterSettle 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* تكوين السطر الفرعي وثباته */
+.pharma-splash-sub {
+  margin: 6px 0 16px;
+  font-size: clamp(0.85rem, 2.2vw, 1.05rem);
+  color: rgba(255, 255, 255, 0.92);
+  opacity: 0;
+  transform: translateY(8px);
+  animation: pharmaSubSettle 0.45s ease 0.55s forwards;
+}
+
+/* زر البداية */
+.pharma-splash-btn {
+  padding: 8px 22px;
+  border-radius: 999px;
+  border: none;
+  background: #ffffff;
+  color: #1f1635;
+  font-weight: 700;
+  font-size: 13px;
+  font-family: inherit;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(8px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+  animation: pharmaSubSettle 0.45s ease 0.75s forwards;
+}
+
+@keyframes pharmaCapsuleAssemble {
+  0% {
+    opacity: 0;
+    transform: scale(0.35) rotate(-75deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(-28deg);
+  }
+}
+
+@keyframes pharmaCapsuleIdle {
+  0%, 100% {
+    transform: scale(1) rotate(-28deg) translateY(0px);
+  }
+  50% {
+    transform: scale(1.04) rotate(-20deg) translateY(-6px);
+  }
+}
+
+@keyframes pharmaLetterSettle {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.88);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes pharmaSubSettle {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+/* إخفاء أي طبقة بداية أصلية أو مكررة خلف #pharmaIntroSplash */
+body.pharma-splash-active > *:not(#pharmaIntroSplash):not(script):not(style) {
+  filter: none !important;
+}
+
+/* إخفاء أي عنصر splash/onboarding قديم لا يحتوي على شاشة البداية الجديدة */
+[class*="splash"]:not(#pharmaIntroSplash):not(#pharmaIntroSplash *),
+[id*="splash"]:not(#pharmaIntroSplash):not(#pharmaIntroSplash *),
+[class*="onboarding"]:not(#pharmaIntroSplash):not(#pharmaIntroSplash *),
+[id*="onboarding"]:not(#pharmaIntroSplash):not(#pharmaIntroSplash *) {
+  display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+#pharmaIntroSplash {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  text-align: center;
+  background: linear-gradient(160deg, #241442 0%, #371d63 55%, #22133d 100%);
+  color: #ffffff;
+}

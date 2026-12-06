@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#241B3D">
+  <title>PharmaLens | Smart Pharmacy</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+<div class="floating-capsules" aria-hidden="true">
+  <span></span><span></span><span></span><span></span><span></span>
+  <span></span><span></span><span></span><span></span><span></span>
+  <span></span><span></span><span></span><span></span><span></span>
+  <span></span><span></span><span></span><span></span><span></span>
+  <span></span><span></span><span></span><span></span><span></span>
+  <span></span><span></span><span></span><span></span><span></span>
+</div>
+
+<div class="app-container">
+  <header class="header">
+    <div class="logo">
+      <span class="logo-icon">✚</span>
+      <span>PharmaLens</span>
+    </div>
+    <div class="header-actions">
+      <button id="pharmaLanguageButton" class="language-btn" type="button" aria-label="Change language">
+        🌐 العربية
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="welcome">
+      <div class="capsule-animation">
+        <div class="capsule">
+          <span class="capsule-yellow"></span>
+          <span class="capsule-red"></span>
+        </div>
+      </div>
+      <p class="welcome-small" data-i18n="welcomeSmall">YOUR SMART PHARMACY COMPANION</p>
+      <h1 data-i18n="welcomeTitle">Hello! Welcome to PharmaLens</h1>
+      <p data-i18n="welcomeDescription">Explore medicines and manage your health information.</p>
+    </section>
+
+    <section class="search-section">
+      <h2 data-i18n="searchTitle">Find Your Medicine</h2>
+      <div class="search-box">
+        <span>⌕</span>
+        <input
+          type="search"
+          id="medicineSearch"
+          placeholder="Search medicine name..."
+          data-i18n-placeholder="searchPlaceholder"
+        >
+      </div>
+    </section>
+        <section class="features">
+      <h2 data-i18n="servicesTitle">Explore Services</h2>
+      <div class="feature-grid">
+        <button class="feature-card" type="button" data-page="medicines">
+          <span>💊</span>
+          <strong data-i18n="medicineGuide">Medicine Guide</strong>
+          <small data-i18n="medicineDescription">Explore medicine information</small>
+        </button>
+        <button class="feature-card" type="button" data-page="interactions">
+          <span>🔬</span>
+          <strong data-i18n="interactions">Drug Interactions</strong>
+          <small data-i18n="interactionsDescription">Check recorded interactions</small>
+        </button>
+        <button class="feature-card" type="button" data-page="reminders">
+          <span>⏰</span>
+          <strong data-i18n="reminders">Medicine Reminder</strong>
+          <small data-i18n="remindersDescription">Organize your reminders</small>
+        </button>
+        <button class="feature-card" type="button" data-page="allergies">
+          <span>🛡️</span>
+          <strong data-i18n="allergies">Allergy Profile</strong>
+          <small data-i18n="allergiesDescription">Manage allergy information</small>
+        </button>
+      </div>
+    </section>
+
+    <section class="about">
+      <h2 data-i18n="aboutTitle">Why PharmaLens?</h2>
+      <p data-i18n="aboutDescription">A pharmacy educational platform designed to make medicine information easier to explore and understand.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p data-i18n="copyright">PharmaLens © 2026</p>
+    <small data-i18n="disclaimer">Educational information only. Not a substitute for professional medical advice.</small>
+  </footer>
+</div>
+
+<script src="./script.js"></script>
+</body>
+</html>
